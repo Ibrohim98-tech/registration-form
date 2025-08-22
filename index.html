@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan O'tish | Professional</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Hisob Yaratish</h1>
+            <p>Xizmatimizdan foydalanish uchun ro'yxatdan o'ting</p>
+            <button class="admin-btn" onclick="showAdminPanel()">Admin Panel</button>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i> Ro'yxatdan o'tish muvaffaqiyatli yakunlandi!
+        </div>
+
+        <div class="form-container">
+            <form id="registrationForm">
+                <div class="form-group form-control" id="usernameGroup">
+                    <label for="username">Ism</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Ismingizni kiriting">
+                    </div>
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <div class="form-group form-control" id="emailGroup">
+                    <label for="email">Email</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Emailingizni kiriting">
+                    </div>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group form-control" id="passwordGroup">
+                    <label for="password">Parol</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Parolni kiriting">
+                        <span class="password-toggle" id="passwordToggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-group form-control" id="passwordConfirmGroup">
+                    <label for="passwordConfirm">Parolni Tasdiqlash</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="passwordConfirm" placeholder="Parolni takrorlang">
+                        <span class="password-toggle" id="passwordConfirmToggle">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    <span class="error-message" id="passwordConfirmError"></span>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn" id="submitBtn">
+                        <span class="btn-text">Ro'yxatdan o'tish</span>
+                        <div class="btn-loading" id="btnLoading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </button>
+                    <p>Hisobingiz bormi? <a href="#">Tizimga kirish</a></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h2>Admin Panel</h2>
+                <button class="close-btn" onclick="hideAdminPanel()">&times;</button>
+            </div>
+            <div class="admin-content">
+                <h3>Ro'yxatdan O'tgan Foydalanuvchilar</h3>
+                <div class="users-list" id="usersList">
+                    <p>Ma'lumotlar yuklanmoqda...</p>
+                </div>
+                <div class="admin-actions">
+                    <button class="btn" onclick="loadUsers()">Yangilash</button>
+                    <button class="btn btn-danger" onclick="clearAllData()">Barcha ma'lumotlarni o'chirish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
